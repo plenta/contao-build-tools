@@ -1,16 +1,40 @@
-import { defineConfig, globalIgnores } from 'eslint/config';
-import globals from 'globals';
-import babelParser from '@babel/eslint-parser';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import js from '@eslint/js';
-import * as fs from 'fs';
-import { FlatCompat } from '@eslint/eslintrc';
+import { createRequire } from 'node:module';
+import * as fs from 'node:fs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+
+const eslintDir = path.resolve(
+    'vendor/plenta/contao-build-tools/tools/code-quality-tools/vendor/terminal42/code-quality-tools/tools/eslint'
+);
+
+const require = createRequire(path.join(eslintDir, 'package.json'));
+
+const [
+    eslintConfig,
+    globalsModule,
+    babelParserModule,
+    jsModule,
+    eslintrcModule,
+] = await Promise.all([
+    import(require.resolve('eslint/config')),
+    import(require.resolve('globals')),
+    import(require.resolve('@babel/eslint-parser')),
+    import(require.resolve('@eslint/js')),
+    import(require.resolve('@eslint/eslintrc')),
+]);
+
+const { defineConfig, globalIgnores } = eslintConfig;
+const globals = globalsModule.default;
+const babelParser = babelParserModule.default;
+const js = jsModule.default;
+const { FlatCompat } = eslintrcModule;
+
 const compat = new FlatCompat({
-    baseDirectory: __dirname,
+    baseDirectory: eslintDir,
+    resolvePluginsRelativeTo: eslintDir,
     recommendedConfig: js.configs.recommended,
     allConfig: js.configs.all,
 });
