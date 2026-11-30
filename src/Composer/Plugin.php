@@ -113,8 +113,8 @@ class Plugin implements PluginInterface, EventSubscriberInterface, Capable
         $this->registerConfigScript(
             'stylelint',
             'Run stylelint on the project files [terminal42/code-quality-tools].',
-            'vendor/plenta/contao-build-tools/tools/code-quality-tools/vendor/terminal42/code-quality-tools/tools/stylelint/node_modules/.bin/stylelint %s --config vendor/plenta/contao-build-tools/tools/stylelint/%s --allow-empty-input --fix',
-            'vendor/plenta/contao-build-tools/tools/code-quality-tools/vendor/terminal42/code-quality-tools/tools/stylelint/node_modules/.bin/stylelint %s --config vendor/plenta/contao-build-tools/tools/stylelint/%s --allow-empty-input',
+            'vendor/plenta/contao-build-tools/tools/code-quality-tools/vendor/terminal42/code-quality-tools/tools/stylelint/node_modules/.bin/stylelint %s --config vendor/plenta/contao-build-tools/tools/stylelint/%s --allow-empty-input --config-basedir vendor/plenta/contao-build-tools/tools/code-quality-tools/vendor/terminal42/code-quality-tools/tools/stylelint --fix',
+            'vendor/plenta/contao-build-tools/tools/code-quality-tools/vendor/terminal42/code-quality-tools/tools/stylelint/node_modules/.bin/stylelint %s --config vendor/plenta/contao-build-tools/tools/stylelint/%s --allow-empty-input --config-basedir vendor/plenta/contao-build-tools/tools/code-quality-tools/vendor/terminal42/code-quality-tools/tools/stylelint',
             [
                 'stylelint.config.js' => $this->getPaths('stylelint', 'stylelint.config.js', array_filter(['./layout' => './layout/**/*.s?(a|c)ss', './assets' => $isProject ? null : './assets/**/*.s?(a|c)ss', './assets-webpack' => './assets-webpack/**/*.s?(a|c)ss']), $config),
             ],
